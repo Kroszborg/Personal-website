@@ -3,6 +3,8 @@
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 
+import { OPEN_COMMAND_PALETTE_EVENT } from './CommandPalette';
+
 export function SearchTrigger() {
   const [isMac, setIsMac] = useState(false);
 
@@ -11,16 +13,7 @@ export function SearchTrigger() {
   }, []);
 
   const handleClick = () => {
-    // Trigger Ctrl+K event
-    const event = new KeyboardEvent('keydown', {
-      key: 'k',
-      code: 'KeyK',
-      ctrlKey: !isMac,
-      metaKey: isMac,
-      bubbles: true,
-      cancelable: true,
-    });
-    document.dispatchEvent(event);
+    window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
   };
 
   return (
@@ -28,6 +21,7 @@ export function SearchTrigger() {
       variant="outline"
       className="hover:bg-accent relative flex h-9 items-center justify-start gap-2 rounded-md border px-3 text-sm font-normal shadow-sm transition-colors"
       onClick={handleClick}
+      aria-label="Open search"
     >
       <span className="text-muted-foreground hidden md:inline-flex">
         Search

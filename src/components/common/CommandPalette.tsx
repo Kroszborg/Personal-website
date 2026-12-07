@@ -33,6 +33,9 @@ interface CommandItemType {
   group: 'navigation' | 'features' | 'actions';
 }
 
+/** Fired on `window` by the navbar search button to open the palette. */
+export const OPEN_COMMAND_PALETTE_EVENT = 'command-palette:open';
+
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -69,21 +72,15 @@ export function CommandPalette() {
     };
 
     // Capture phase so we see the event before other handlers can stop it.
-    document.addEventListener('keydown', down, true);
-    return () => document.removeEventListener('keydown', down, true);
-  }, []);
+    const openPalette = () => setOpen(true);
 
-  // Prevent background scroll when dialog is open
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.addEventListener('keydown', down, true);
+    window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, openPalette);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.removeEventListener('keydown', down, true);
+      window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, openPalette);
     };
-  }, [open]);
+  }, []);
 
   const handleNavigate = (path: string) => {
     setOpen(false);
@@ -153,6 +150,14 @@ export function CommandPalette() {
       description: 'View work experience and employment history',
       icon: <Briefcase />,
       action: () => handleNavigate('/work-experience'),
+      group: 'navigation',
+    },
+    {
+      id: 'blog',
+      label: 'Blogs',
+      description: 'Read blog posts',
+      icon: <FileText />,
+      action: () => handleNavigate('/blog'),
       group: 'navigation',
     },
     {

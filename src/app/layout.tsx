@@ -1,5 +1,6 @@
 import UmamiAnalytics from '@/components/analytics/UmamiAnalytics';
 import ChatBubble from '@/components/common/ChatBubble';
+import { CommandPalette } from '@/components/common/CommandPalette';
 import ConsoleMessage from '@/components/common/ConsoleMessage';
 import Footer from '@/components/common/Footer';
 import KonamiCode from '@/components/common/KonamiCode';
@@ -29,6 +30,7 @@ export default function RootLayout({
           <ShaderBackground />
           <LenisRoot>
             <Navbar />
+            <CommandPalette />
             {children}
             <OnekoCat />
             <Quote />
