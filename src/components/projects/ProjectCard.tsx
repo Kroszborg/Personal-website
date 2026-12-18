@@ -96,7 +96,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>View Website</p>
+                    <p>{project.archived ? 'View Code' : 'View Website'}</p>
                   </TooltipContent>
                 </Tooltip>
                 {/* <Tooltip>
@@ -150,12 +150,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <CardFooter className="flex justify-between px-3 pt-0 pb-2">
             <div
               className={`flex items-center gap-1 rounded-md px-2 py-1 text-xs ${
-                project.isWorking
-                  ? 'border-green-300 bg-green-500/10'
-                  : 'border-red-300 bg-red-500/10'
+                project.archived
+                  ? 'bg-muted text-muted-foreground'
+                  : project.isWorking
+                    ? 'border-green-300 bg-green-500/10'
+                    : 'border-red-300 bg-red-500/10'
               }`}
             >
-              {project.isWorking ? (
+              {project.archived ? (
+                <>
+                  <div className="bg-muted-foreground size-2 rounded-full" />
+                  Archived, code on GitHub
+                </>
+              ) : project.isWorking ? (
                 <>
                   <div className="size-2 animate-pulse rounded-full bg-green-500" />
                   All Systems Operational

@@ -10,6 +10,8 @@ export interface Project {
   details: boolean;
   projectDetailsPageSlug: string;
   isWorking: boolean;
+  /** Live deployment taken down; the code stays on GitHub. */
+  archived?: boolean;
 }
 
 export interface ProjectCaseStudyFrontmatter {
